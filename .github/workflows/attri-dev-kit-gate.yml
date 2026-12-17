@@ -1,0 +1,34 @@
+# Wrapper around the public dev-kit gate. It exists only to name the check.
+#
+# The Attri-Inc org ruleset requires the check "attri-dev-kit / gate / Gate passed".
+# That name comes from the private attri-dev-kit, which nests a `gate` job. This repo
+# is public, so it must use the public Attri-Inc/dev-kit, which names the check
+# "attri-dev-kit / Gate passed". Calling the kit from a job named `gate` adds the
+# missing level. The checks that run are the same.
+#
+# Delete this file, and call the kit straight from attri-dev-kit.yml, once the org
+# ruleset accepts "attri-dev-kit / Gate passed".
+name: Attri Dev Kit (gate wrapper)
+on:
+  workflow_call:
+    secrets:
+      GOOGLE_CHAT_WEBHOOK_URL:
+        required: false
+# A reusable workflow can only lower these, never raise them, so they match the
+# caller's job permissions in attri-dev-kit.yml.
+permissions:
+  contents: read
+  pull-requests: write
+  security-events: write
+  id-token: write
+  attestations: write
+  actions: read
+jobs:
+  gate:
+    uses: Attri-Inc/dev-kit/.github/workflows/gate.yml@main
+    with:
+      tier: auto
+      languages: auto
+      fail-on: high
+    secrets:
+      GOOGLE_CHAT_WEBHOOK_URL: ${{ secrets.GOOGLE_CHAT_WEBHOOK_URL }}
