@@ -129,6 +129,14 @@ behind the repository protocols, so services never see a query.
 
 ---
 
+## Knowledge base
+
+Design decisions and ledger rules live in [`docs/`](docs/INDEX.md), next to the code.
+Claude Code keeps them current as you work. [`docs/README.md`](docs/README.md) says
+what goes where.
+
+---
+
 ## Contributing & License
 
 Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and our
