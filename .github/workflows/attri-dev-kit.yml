@@ -5,7 +5,7 @@ on:
     paths-ignore: ['**/*.md', 'docs/**', '.github/ISSUE_TEMPLATE/**', '.github/CODEOWNERS', 'LICENSE', '*.txt', '.gitignore', '.editorconfig']
   pull_request:
     branches: [main, master, dev, dev-*, develop, qa, uat, staging, release/*]
-    paths-ignore: ['**/*.md', 'docs/**', '.github/ISSUE_TEMPLATE/**', '.github/CODEOWNERS', 'LICENSE', '*.txt', '.gitignore', '.editorconfig']
+    # No paths-ignore on pull_request: a filtered-out PR never reports "Gate passed" and stays blocked.
   schedule:
     - cron: '17 7 * * *'   # daily nightly attestation (Scorecard + SBOM + Sigstore)
 concurrency:
@@ -23,11 +23,9 @@ jobs:
       id-token: write
       attestations: write
       actions: read
-    uses: Attri-Inc/dev-kit/.github/workflows/gate.yml@main
-    with:
-      tier: auto
-      languages: auto
-      fail-on: high
+    # Through a local wrapper so the check is named as the org ruleset requires.
+    # See attri-dev-kit-gate.yml.
+    uses: ./.github/workflows/attri-dev-kit-gate.yml
     # Only the alert webhook, not `secrets: inherit`: this repo is public.
     secrets:
       GOOGLE_CHAT_WEBHOOK_URL: ${{ secrets.ATTRI_DEV_KIT_NOTIFICATION_CHANNEL }}
