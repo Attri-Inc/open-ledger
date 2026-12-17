@@ -13,6 +13,12 @@ Part of a family of local-first agent services: open-crm (memory) · openwatch (
 
 ---
 
+## See it in action
+
+![OpenLedger in Claude Cowork](docs/images/cowork-demo.gif)
+
+---
+
 ## Quick Start
 
 ```bash
