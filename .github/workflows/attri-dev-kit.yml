@@ -7,7 +7,7 @@ on:
     branches: [main, master, dev, dev-*, develop, qa, uat, staging, release/*]
     # No paths-ignore on pull_request: a filtered-out PR never reports "Gate passed" and stays blocked.
   schedule:
-    - cron: '17 7 * * *'   # daily nightly attestation (Scorecard + SBOM + Sigstore)
+    - cron: '23 23 * * *'  # 04:53 IST, this repo's slot (attri-dev-kit scripts/stagger-cron.sh)
 concurrency:
   group: attri-dev-kit-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
